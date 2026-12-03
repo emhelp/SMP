@@ -1,7 +1,7 @@
 // sw.js — Service Worker для EMHelp PWA
-// Версия: v154
+// Версия: v155
 
-const CACHE_NAME = 'emhelp-v154';
+const CACHE_NAME = 'emhelp-v155';
 
 // Только самые важные страницы (пре-кэш)
 const urlsToCache = [
@@ -80,7 +80,7 @@ self.addEventListener('activate', event => {
         })
       );
     }).then(() => {
-      console.log('✅ Service Worker активирован (v154)');
+      console.log('✅ Service Worker активирован (v155)');
       return self.clients.claim();
     })
   );
