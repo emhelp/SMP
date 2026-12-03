@@ -341,7 +341,7 @@
         <div class="calendar-grid" id="calendarGrid"></div>
         <div class="action-buttons no-export">
             <button class="action-btn btn-export" id="exportBtn">📥 Сохранить как картинку</button>
-            <button class="action-btn btn-clear-all" id="clearAllBtn">🗑️ Очистить всё</button>
+            <button class="action-btn btn-clear-all" id="clearAllBtn">🗑️ Очистить месяц</button>
         </div>
     </div>
 </div>
@@ -888,10 +888,20 @@
     }
     
     function clearAll() {
-        if(confirm('Удалить весь график?')) {
-            scheduleData = {};
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const monthLabel = monthNames[month] + ' ' + year;
+        
+        if (confirm('Удалить весь график за ' + monthLabel + '?')) {
+            const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+            Object.keys(scheduleData).forEach(key => {
+                if (key.startsWith(prefix)) {
+                    delete scheduleData[key];
+                }
+            });
             localStorage.setItem('scheduleData', JSON.stringify(scheduleData));
-            renderCalendar(); showToast('🗑️ Всё очищено');
+            renderCalendar();
+            showToast('🗑️ График за ' + monthLabel + ' очищен');
         }
     }
     
